@@ -1,0 +1,233 @@
+.dashboard {
+  max-width: 1050px;
+}
+.dash-note,
+.dash-next span,
+.dashboard-grid h2,
+.dash-link,
+.dash-reset,
+.dashboard-grid li,
+.dash-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.dash-note {
+  font-size: 14px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.dash-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 34px 36px;
+  border: 1px solid #ccefe4;
+  background: linear-gradient(112deg, #e3faef, #f1f9fc);
+  border-radius: 22px;
+  margin-block: 30px 22px;
+}
+.dash-next > div {
+  max-width: 600px;
+}
+.dash-next span {
+  font-size: 14px;
+  font-weight: 750;
+  color: #047857;
+}
+.dash-next h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+  margin: 12px 0 8px;
+}
+.dashboard p:not(.dash-note) {
+  color: var(--muted);
+  font-size: 15px;
+}
+.dash-next .btn {
+  flex-shrink: 0;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.dashboard-grid .panel {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.dashboard-grid h2,
+.dash-dialog h2 {
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+.dashboard-grid h2 > svg,
+.dash-link {
+  color: var(--dark-green);
+}
+.dashboard-grid h2 small {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--dark-green);
+  background: var(--mint);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.dashboard-grid small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: normal;
+}
+.dashboard-grid h3 {
+  font-size: 18px;
+  margin-block: 5px 10px;
+}
+.dashboard-grid li {
+  font-size: 14px;
+  margin-top: 9px;
+}
+.dashboard-grid li span {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid #aab8cb;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.dashboard-grid li.finished span {
+  background: var(--green);
+  border-color: var(--green);
+}
+.dash-results > div {
+  margin-top: 14px;
+}
+.dash-results span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+.dash-results progress {
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  appearance: none;
+  height: 7px;
+  color: var(--green);
+  background: #edf2f7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.dash-results progress::-webkit-progress-bar {
+  background: #edf2f7;
+}
+.dash-results progress::-webkit-progress-value {
+  background: var(--green);
+  border-radius: 8px;
+}
+.dash-results progress::-moz-progress-bar {
+  background: var(--green);
+}
+.dash-link {
+  padding-top: 20px;
+  margin-top: auto;
+  align-self: start;
+  font-size: 15px;
+  font-weight: 760;
+}
+.dash-item {
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  font-size: 15px;
+  font-weight: 680;
+}
+.dash-item div {
+  flex: 1;
+  min-width: 0;
+}
+.dash-item small {
+  margin-top: 4px;
+}
+.dash-history {
+  grid-column: 1/-1;
+}
+.dash-history a span {
+  font-size: 13px;
+  padding: 6px 10px;
+  background: var(--mint);
+  color: var(--dark-green);
+  border-radius: 10px;
+}
+.dash-item:hover,
+.dash-link:hover {
+  color: #059669;
+}
+.dash-reset {
+  font-size: 14px;
+  font-weight: 680;
+  color: #aa3140;
+  margin-top: 22px;
+  padding-block: 12px;
+}
+.dash-dialog {
+  margin: auto;
+  max-width: min(94vw, 475px);
+  padding: 26px;
+}
+.dash-dialog::backdrop {
+  background: #0f172a66;
+}
+.dash-dialog > div {
+  display: flex;
+  justify-content: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.dash-dialog .btn:last-child {
+  color: #fff;
+  background: #b12338;
+  border-color: #b12338;
+}
+@media (max-width: 860px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .dash-next {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-block: 22px 14px;
+  }
+  .dash-next,
+  .dashboard-grid .panel,
+  .dash-dialog {
+    padding: 21px;
+  }
+  .dashboard-grid h2,
+  .dash-dialog h2 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 580px) {
+  .dash-history .dash-item {
+    flex-direction: column;
+    align-items: start;
+  }
+  .dash-history .dash-item > svg {
+    display: none;
+  }
+  .dash-dialog .btn {
+    width: 100%;
+  }
+  .dashboard-grid h2 {
+    flex-wrap: wrap;
+  }
+}

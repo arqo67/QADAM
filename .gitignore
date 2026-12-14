@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output (publish it, do not commit it)
+dist/
+*.zip
+
+# Logs and caches
+*.log
+npm-debug.log*
+.vite/
+.cache/
+coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+release/

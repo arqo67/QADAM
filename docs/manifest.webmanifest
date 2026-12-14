@@ -1,0 +1,12 @@
+{
+  "name": "QADAM — профориентация в Караганде",
+  "short_name": "QADAM",
+  "description": "Профориентация для школьников Караганды: тест, симуляторы профессий и реальные возможности города.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "lang": "ru",
+  "icons": [{ "src": "qadam.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
