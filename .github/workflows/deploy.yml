@@ -1,0 +1,39 @@
+name: Deploy QADAM
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract archives
+        run: |
+          mkdir -p /tmp/qadam-source /tmp/qadam-site
+          unzip -o QADAM-source.zip -d /tmp/qadam-source
+          unzip -o QADAM-sitezip.zip -d /tmp/qadam-site
+
+          SOURCE=$(dirname "$(find /tmp/qadam-source -name package.json -print -quit)")
+          cp -a "$SOURCE"/. .
+
+          SITE=$(dirname "$(find /tmp/qadam-site -name index.html -print -quit)")
+          mkdir -p docs
+          cp -a "$SITE"/. docs/
+          touch docs/.nojekyll
+          test -f docs/index.html
+
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Deploy QADAM"
+          git push origin main
